@@ -106,7 +106,7 @@
                     </div>
                     <div>
                         <span class="font-serif-heading text-2xl font-bold tracking-tight text-[#080008] block leading-none">HAYA COLORS</span>
-                        <span class="text-[10px] tracking-[0.22em] text-[#FF00FF] font-bold uppercase block mt-1">Ethnic Elegance</span>
+                        <span class="text-[10px] tracking-[0.22em] text-[#FF00FF] font-bold uppercase block mt-1">Add Colors to your Life</span>
                     </div>
                 </div>
 
@@ -214,8 +214,12 @@
 
                     <!-- Hero Visual Collage -->
                     <div class="relative flex justify-center">
-                        <div class="relative w-72 h-96 sm:w-80 sm:h-[440px] rounded-2xl overflow-hidden border-4 border-[#FF00FF] shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
-                            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Lucknowi Chikankari Kurti" class="w-full h-full object-cover">
+                        <div class="relative w-72 h-96 sm:w-80 sm:h-[440px] rounded-2xl overflow-hidden border-4 border-[#FF00FF] shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500 bg-fuchsia-50">
+                            <img id="heroMainImg" src="https://placehold.co/800x1000/ffe6ff/080008?text=Upload+Hero+JPEG" alt="Lucknowi Chikankari Kurti" class="w-full h-full object-cover">
+                            <label id="heroUploadLabel" class="hidden cursor-pointer absolute top-3 right-3 bg-[#080008] text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow hover:bg-[#FF00FF] transition">
+                                <i class="fa-solid fa-upload mr-1"></i> Upload JPEG
+                                <input type="file" accept="image/jpeg" class="hidden" onchange="handleStaticImageUpload(event, 'heroMainImg', 'haya_hero_img')">
+                            </label>
                         </div>
                         <div class="absolute -bottom-6 -left-4 sm:left-4 bg-white text-[#080008] p-4 rounded-xl shadow-2xl border border-fuchsia-200 max-w-[210px] text-xs font-medium">
                             <div class="flex items-center space-x-1 text-[#FF00FF] mb-1">
@@ -271,8 +275,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Category Card 1 -->
-                    <div onclick="navigateToCategory('lucknowi')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
-                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Lucknowi Chikankari" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div onclick="navigateToCategory('lucknowi')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100 bg-fuchsia-50">
+                        <img id="catImg-lucknowi" src="https://placehold.co/600x800/ffe6ff/080008?text=Lucknowi+Chikankari" alt="Lucknowi Chikankari" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <label onclick="event.stopPropagation()" class="cat-upload-label hidden cursor-pointer absolute top-3 right-3 z-20 bg-[#080008] text-white text-xs px-2.5 py-1 rounded font-bold shadow hover:bg-[#FF00FF] transition">
+                            <i class="fa-solid fa-upload mr-1"></i> JPEG
+                            <input type="file" accept="image/jpeg" class="hidden" onchange="handleStaticImageUpload(event, 'catImg-lucknowi', 'haya_cat_lucknowi')">
+                        </label>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Lucknowi Chikankari</h3>
                             <p class="text-xs text-fuchsia-200 mt-1">Hand-embroidered Shadow Work</p>
@@ -281,8 +289,12 @@
                     </div>
 
                     <!-- Category Card 2 -->
-                    <div onclick="navigateToCategory('party')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
-                        <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Party Wear Ethnic" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div onclick="navigateToCategory('party')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100 bg-fuchsia-50">
+                        <img id="catImg-party" src="https://placehold.co/600x800/ffe6ff/080008?text=Party+Wear" alt="Party Wear Ethnic" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <label onclick="event.stopPropagation()" class="cat-upload-label hidden cursor-pointer absolute top-3 right-3 z-20 bg-[#080008] text-white text-xs px-2.5 py-1 rounded font-bold shadow hover:bg-[#FF00FF] transition">
+                            <i class="fa-solid fa-upload mr-1"></i> JPEG
+                            <input type="file" accept="image/jpeg" class="hidden" onchange="handleStaticImageUpload(event, 'catImg-party', 'haya_cat_party')">
+                        </label>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Party Wear</h3>
                             <p class="text-xs text-fuchsia-200 mt-1">Heavy Zari & Designer Anarkalis</p>
@@ -291,8 +303,12 @@
                     </div>
 
                     <!-- Category Card 3 -->
-                    <div onclick="navigateToCategory('cotton')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
-                        <img src="https://images.unsplash.com/photo-1596783074918-c84cb06a9d74?auto=format&fit=crop&w=600&q=80" alt="Cotton Suti Wear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div onclick="navigateToCategory('cotton')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100 bg-fuchsia-50">
+                        <img id="catImg-cotton" src="https://placehold.co/600x800/ffe6ff/080008?text=Cotton+%2F+Suti" alt="Cotton Suti Wear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <label onclick="event.stopPropagation()" class="cat-upload-label hidden cursor-pointer absolute top-3 right-3 z-20 bg-[#080008] text-white text-xs px-2.5 py-1 rounded font-bold shadow hover:bg-[#FF00FF] transition">
+                            <i class="fa-solid fa-upload mr-1"></i> JPEG
+                            <input type="file" accept="image/jpeg" class="hidden" onchange="handleStaticImageUpload(event, 'catImg-cotton', 'haya_cat_cotton')">
+                        </label>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Cotton / Suti</h3>
                             <p class="text-xs text-fuchsia-200 mt-1">Breezy Daily Print Kurtis</p>
@@ -301,8 +317,12 @@
                     </div>
 
                     <!-- Category Card 4 -->
-                    <div onclick="navigateToCategory('regular')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
-                        <img src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=600&q=80" alt="Regular Daily Wear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div onclick="navigateToCategory('regular')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100 bg-fuchsia-50">
+                        <img id="catImg-regular" src="https://placehold.co/600x800/ffe6ff/080008?text=Regular+Wear" alt="Regular Daily Wear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <label onclick="event.stopPropagation()" class="cat-upload-label hidden cursor-pointer absolute top-3 right-3 z-20 bg-[#080008] text-white text-xs px-2.5 py-1 rounded font-bold shadow hover:bg-[#FF00FF] transition">
+                            <i class="fa-solid fa-upload mr-1"></i> JPEG
+                            <input type="file" accept="image/jpeg" class="hidden" onchange="handleStaticImageUpload(event, 'catImg-regular', 'haya_cat_regular')">
+                        </label>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Regular Wear</h3>
                             <p class="text-xs text-fuchsia-200 mt-1">Comfortable Office & Home Outfits</p>
@@ -387,7 +407,13 @@
                 <p class="text-[#080008] text-base max-w-2xl mx-auto">At Haya Colors, we bridge traditional Indian artisan clusters with contemporary fashion aesthetics, preserving centuries-old Lucknowi Shadow embroidery and pure weave craftsmanship.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Lucknowi Artisan Handwork" class="rounded-2xl shadow-lg border-2 border-[#FF00FF]">
+                <div class="relative">
+                    <img id="aboutCraftImg" src="https://placehold.co/800x600/ffe6ff/080008?text=Upload+Craftsmanship+JPEG" alt="Lucknowi Artisan Handwork" class="rounded-2xl shadow-lg border-2 border-[#FF00FF] w-full object-cover">
+                    <label id="aboutUploadLabel" class="hidden cursor-pointer absolute top-3 right-3 bg-[#080008] text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow hover:bg-[#FF00FF] transition">
+                        <i class="fa-solid fa-upload mr-1"></i> Upload JPEG
+                        <input type="file" accept="image/jpeg" class="hidden" onchange="handleStaticImageUpload(event, 'aboutCraftImg', 'haya_about_img')">
+                    </label>
+                </div>
                 <div class="space-y-4">
                     <h2 class="font-serif-heading text-2xl font-bold text-[#080008]">Authentic Lucknowi Chikankari</h2>
                     <p class="text-[#080008]/85 text-sm leading-relaxed">
@@ -583,9 +609,18 @@
                 <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Product Title</label>
                 <input type="text" id="editTitle" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]">
             </div>
-            <div>
-                <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Image URL</label>
-                <input type="text" id="editImage" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]">
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-[#080008] uppercase">Product Image (Upload JPEG or Paste URL)</label>
+                <div class="flex items-center space-x-3">
+                    <img id="editImagePreview" src="https://placehold.co/200x250/ffe6ff/080008?text=Preview" alt="Preview" class="w-16 h-20 object-cover rounded-lg border border-fuchsia-200 shrink-0 bg-fuchsia-50">
+                    <div class="flex-grow space-y-2">
+                        <label class="inline-flex items-center justify-center w-full px-3 py-2 bg-fuchsia-50 hover:bg-fuchsia-100 text-[#080008] border border-dashed border-[#FF00FF] rounded-lg cursor-pointer text-xs font-bold transition">
+                            <i class="fa-solid fa-file-image text-[#FF00FF] mr-2 text-sm"></i> Choose JPEG File (.jpg / .jpeg)
+                            <input type="file" id="editImageFile" accept="image/jpeg" onchange="handleProductJpegUpload(event)" class="hidden">
+                        </label>
+                        <input type="text" id="editImage" oninput="document.getElementById('editImagePreview').src = this.value" class="w-full border border-fuchsia-200 rounded-lg p-2 text-xs text-[#080008]" placeholder="Or paste image URL here...">
+                    </div>
+                </div>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div>
@@ -721,7 +756,7 @@
                 const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
 
                 const manifestData = {
-                    name: "Haya Colors - Ethnic Elegance",
+                    name: "Haya Colors - Add Colors to your Life",
                     short_name: "Haya Colors",
                     description: "Handcrafted Lucknowi Chikankari, Party Wear & Cotton Suti Collections.",
                     start_url: window.location.href,
@@ -817,7 +852,7 @@
                 title: 'Royal White Georgette Lucknowi Chikankari Kurti Set',
                 category: 'lucknowi',
                 price: 3499,
-                image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['S', 'M', 'L', 'XL', 'XXL'],
                 description: 'Exquisite shadow-work hand embroidery on fine pure georgette, complete with matching inner and palazzo.'
             },
@@ -826,7 +861,7 @@
                 title: 'Embellished Magenta Silk Anarkali Party Gown',
                 category: 'party',
                 price: 5999,
-                image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['M', 'L', 'XL'],
                 description: 'Heavy Zardozi hand work on royal silk crepe with flared silhouette and dupatta for weddings.'
             },
@@ -835,7 +870,7 @@
                 title: 'Breezy Pastel Block-Print Cotton Suti Suit',
                 category: 'cotton',
                 price: 1899,
-                image: 'https://images.unsplash.com/photo-1596783074918-c84cb06a9d74?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['XS', 'S', 'M', 'L', 'XL'],
                 description: '100% Breathable Suti pure cotton kurti with pants. Perfect for summer comfort and work.'
             },
@@ -844,7 +879,7 @@
                 title: 'Casual Floral Regular Straight Kurti',
                 category: 'regular',
                 price: 1299,
-                image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['S', 'M', 'L', 'XL'],
                 description: 'Lightweight regular wear straight kurti crafted with durable cotton blend for college or daily errands.'
             },
@@ -853,7 +888,7 @@
                 title: 'Pastel Pink Lucknowi Chikankari Angrakha',
                 category: 'lucknowi',
                 price: 4299,
-                image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['S', 'M', 'L'],
                 description: 'Traditional Angrakha cut with intricate Murri & Phanda stitch chikankari embroidery.'
             },
@@ -862,7 +897,7 @@
                 title: 'Velvet Heavily Embroidered Festive Sharara Set',
                 category: 'party',
                 price: 7499,
-                image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['M', 'L', 'XL'],
                 description: 'Luxurious velvet kurta with gota patti border sharara and organza dupatta.'
             },
@@ -871,7 +906,7 @@
                 title: 'Jaipuri Indigo Suti Handblock Printed Set',
                 category: 'cotton',
                 price: 2199,
-                image: 'https://images.unsplash.com/photo-1596783074918-c84cb06a9d74?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['S', 'M', 'L', 'XL', 'XXL'],
                 description: 'Authentic Dabu Indigo block printed cotton kurta paired with cotton mulmul dupatta.'
             },
@@ -880,14 +915,14 @@
                 title: 'Minimalist Olive Green Daily Wear Straight Kurta',
                 category: 'regular',
                 price: 999,
-                image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=600&q=80',
+                image: 'https://placehold.co/600x800/ffe6ff/080008?text=Upload+Product+JPEG',
                 sizes: ['S', 'M', 'L', 'XL'],
                 description: 'Simple elegant tunic style daily wear kurta for home and office comfort.'
             }
         ];
 
         // State variables
-        let products = JSON.parse(localStorage.getItem('haya_products')) || defaultProducts;
+        let products = JSON.parse(localStorage.getItem('haya_products_v2')) || defaultProducts;
         let cart = JSON.parse(localStorage.getItem('haya_cart')) || [];
         let favourites = JSON.parse(localStorage.getItem('haya_favs')) || [];
         let adminMode = false;
@@ -895,11 +930,88 @@
 
         // App Initialization
         window.onload = function() {
+            loadSavedStaticImages();
             renderFeaturedProducts();
             renderCatalog('all');
             updateCartUI();
             updateFavUI();
         };
+
+        // Load saved static JPEG banners if uploaded previously
+        function loadSavedStaticImages() {
+            const staticMap = {
+                'heroMainImg': 'haya_hero_img',
+                'catImg-lucknowi': 'haya_cat_lucknowi',
+                'catImg-party': 'haya_cat_party',
+                'catImg-cotton': 'haya_cat_cotton',
+                'catImg-regular': 'haya_cat_regular',
+                'aboutCraftImg': 'haya_about_img'
+            };
+            Object.entries(staticMap).forEach(([elId, storageKey]) => {
+                const saved = localStorage.getItem(storageKey);
+                const el = document.getElementById(elId);
+                if (saved && el) el.src = saved;
+            });
+        }
+
+        // Convert uploaded JPEG to compressed data URL for persistent localStorage preview
+        function processJpegFile(file, callback) {
+            if (!file) return;
+            if (file.type !== 'image/jpeg' && !file.name.toLowerCase().endsWith('.jpg') && !file.name.toLowerCase().endsWith('.jpeg')) {
+                showToast('Please select a valid JPEG (.jpg or .jpeg) image.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedJpeg = canvas.toDataURL('image/jpeg', 0.85);
+                    callback(compressedJpeg);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleStaticImageUpload(event, imgElementId, storageKey) {
+            const file = event.target.files[0];
+            processJpegFile(file, (jpegDataUrl) => {
+                const imgEl = document.getElementById(imgElementId);
+                if (imgEl) imgEl.src = jpegDataUrl;
+                try {
+                    localStorage.setItem(storageKey, jpegDataUrl);
+                    showToast('JPEG image uploaded and saved!');
+                } catch (e) {
+                    showToast('Image updated! (Storage limit reached for offline persistence)');
+                }
+            });
+        }
+
+        function handleProductJpegUpload(event) {
+            const file = event.target.files[0];
+            processJpegFile(file, (jpegDataUrl) => {
+                document.getElementById('editImage').value = jpegDataUrl;
+                document.getElementById('editImagePreview').src = jpegDataUrl;
+                showToast('JPEG ready! Click "Save Changes" to apply.');
+            });
+        }
 
         // Navigation Engine
         function navigateTo(pageId) {
@@ -923,10 +1035,20 @@
         function toggleAdminMode() {
             adminMode = !adminMode;
             const bar = document.getElementById('adminNoticeBar');
+            const heroLabel = document.getElementById('heroUploadLabel');
+            const aboutLabel = document.getElementById('aboutUploadLabel');
+            const catLabels = document.querySelectorAll('.cat-upload-label');
+
             if(adminMode) {
                 bar.classList.remove('hidden');
+                if(heroLabel) heroLabel.classList.remove('hidden');
+                if(aboutLabel) aboutLabel.classList.remove('hidden');
+                catLabels.forEach(l => l.classList.remove('hidden'));
             } else {
                 bar.classList.add('hidden');
+                if(heroLabel) heroLabel.classList.add('hidden');
+                if(aboutLabel) aboutLabel.classList.add('hidden');
+                catLabels.forEach(l => l.classList.add('hidden'));
             }
             renderFeaturedProducts();
             renderCatalog(currentFilterCategory);
@@ -1228,6 +1350,8 @@
             document.getElementById('editProductId').value = p.id;
             document.getElementById('editTitle').value = p.title;
             document.getElementById('editImage').value = p.image;
+            document.getElementById('editImagePreview').src = p.image;
+            document.getElementById('editImageFile').value = '';
             document.getElementById('editPrice').value = p.price;
             document.getElementById('editCategory').value = p.category;
             document.getElementById('editSizes').value = p.sizes.join(', ');
@@ -1252,7 +1376,11 @@
             p.sizes = document.getElementById('editSizes').value.split(',').map(s => s.trim());
             p.description = document.getElementById('editDesc').value;
 
-            localStorage.setItem('haya_products', JSON.stringify(products));
+            try {
+                localStorage.setItem('haya_products_v2', JSON.stringify(products));
+            } catch (e) {
+                showToast('Saved in session! (Use smaller JPEGs if storage fills up)');
+            }
             closeEditModal();
             renderFeaturedProducts();
             renderCatalog(currentFilterCategory);
