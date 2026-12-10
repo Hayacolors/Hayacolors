@@ -6,10 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Primary SEO Meta Tags -->
     <title>Haya Colors - Handcrafted Lucknowi Chikankari, Party & Cotton Wear</title>
-    <meta name="description" content="Discover premium Indian ethnic wear: authentic Lucknowi Chikankari, elegant Party Wear, breezy Cotton Suti kurtis, and everyday Regular Wear. Custom sizes & worldwide shipping.">
-    <meta name="keywords" content="Ethnic Wear, Lucknowi Chikankari, Party Wear Anarkali, Cotton Kurtis, Indian Traditional Wear, Suti Collection">
+    <meta name="description" content="Discover premium Indian ethnic wear at Haya Colors: authentic Lucknowi Chikankari, elegant Party Wear, breezy Cotton Suti kurtis, and everyday Regular Wear. Custom sizes & worldwide shipping.">
+    <meta name="keywords" content="Haya Colors, Ethnic Wear, Lucknowi Chikankari, Party Wear Anarkali, Cotton Kurtis, Indian Traditional Wear, Suti Collection">
     <meta name="author" content="Haya Colors">
     <meta name="robots" content="index, follow">
+    
+    <!-- PWA Theme & Mobile App Meta Tags -->
+    <meta name="theme-color" content="#FF00FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Haya Colors">
+    <link id="pwa-manifest" rel="manifest" href="">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,16 +26,17 @@
                 extend: {
                     colors: {
                         brand: {
-                            50: '#fffbf5',
-                            100: '#fef3e2',
-                            200: '#fce4c1',
-                            500: '#d97706',
-                            600: '#b45309',
-                            800: '#78350f',
-                            900: '#451a03',
-                            royal: '#800020',
+                            50: '#fff5ff',
+                            100: '#ffe6ff',
+                            200: '#ffccff',
+                            500: '#e600e6',
+                            600: '#cc00cc',
+                            800: '#800080',
+                            900: '#4d004d',
+                            royal: '#FF00FF',
                             gold: '#D4AF37',
-                            goldlight: '#F4E07D'
+                            goldlight: '#FFF0F5',
+                            obsidian: '#080008'
                         }
                     },
                     fontFamily: {
@@ -46,92 +54,105 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', sans-serif; color: #080008; }
         .font-serif-heading { font-family: 'Playfair Display', Georgia, serif; }
         .glass-header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
         }
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: #fdf2fd; }
+        ::-webkit-scrollbar-thumb { background: #FF00FF; border-radius: 4px; }
+        
+        /* Floating Chatbot Pulse */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .wa-pulse { animation: pulse-ring 2s infinite; }
     </style>
 </head>
-<body class="bg-amber-50/20 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-fuchsia-50/20 text-[#080008] flex flex-col min-h-screen">
 
     <!-- ========================================== -->
     <!-- ANNOUNCEMENT BAR                           -->
     <!-- ========================================== -->
-    <div class="bg-brand-royal text-brand-goldlight text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide flex justify-between items-center px-6">
-        <span class="hidden sm:inline"><i class="fa-solid fa-truck-fast mr-2">meta</i> Free Express Shipping Across India on Orders Above ₹1,999</span>
-        <span class="w-full sm:w-auto text-center"><i class="fa-solid fa-sparkles text-brand-gold mr-1"></i> Festive Sale Live: Get Extra 15% Off | Code: <strong>AURA15</strong></span>
-        <button id="adminToggleBtn" onclick="toggleAdminMode()" class="bg-brand-gold text-brand-900 text-xs px-2 py-0.5 rounded font-bold hover:bg-white transition" title="Toggle Editable Mode for Images & Prices">
-            <i class="fa-solid fa-pen-to-square mr-1"></i> Admin Edit Mode
-        </button>
+    <div class="bg-[#FF00FF] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide flex justify-between items-center sm:px-6 shadow-sm">
+        <span class="hidden md:inline"><i class="fa-solid fa-truck-fast mr-2"></i> Free Express Shipping Across India on Orders Above ₹1,999</span>
+        <span class="w-full md:w-auto text-center"><i class="fa-solid fa-sparkles mr-1"></i> Festive Sale Live: Get Extra 15% Off | Code: <strong>HAYA15</strong></span>
+        <div class="flex items-center space-x-2 shrink-0">
+            <button id="pwaInstallBtn" onclick="installPWA()" class="hidden bg-white text-[#080008] text-xs px-2.5 py-0.5 rounded font-bold hover:bg-fuchsia-100 transition shadow-sm">
+                <i class="fa-solid fa-download mr-1"></i> Install App
+            </button>
+            <button id="adminToggleBtn" onclick="toggleAdminMode()" class="bg-[#080008] text-white text-xs px-2.5 py-0.5 rounded font-bold hover:bg-neutral-800 transition" title="Toggle Editable Mode for Images & Prices">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> Admin Edit
+            </button>
+        </div>
     </div>
 
     <!-- ========================================== -->
     <!-- HEADER & NAVIGATION                        -->
     <!-- ========================================== -->
-    <header class="sticky top-0 z-40 glass-header border-b border-amber-100 shadow-sm transition-all duration-300">
+    <header class="sticky top-0 z-40 glass-header border-b border-fuchsia-100 shadow-sm transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
-                    <div class="w-10 h-10 rounded-full bg-brand-royal flex items-center justify-center text-brand-gold font-serif-heading font-bold text-xl mr-3 shadow-md border border-brand-gold">
-                        A
+                    <div class="w-10 h-10 rounded-full bg-[#FF00FF] flex items-center justify-center text-white font-serif-heading font-bold text-xl mr-3 shadow-md border-2 border-[#080008]">
+                        H
                     </div>
                     <div>
-                        <span class="font-serif-heading text-2xl font-bold tracking-tight text-brand-royal block leading-none">AURA</span>
-                        <span class="text-[10px] tracking-[0.25em] text-brand-600 font-semibold uppercase block mt-1">Ethnic Elegance</span>
+                        <span class="font-serif-heading text-2xl font-bold tracking-tight text-[#080008] block leading-none">HAYA COLORS</span>
+                        <span class="text-[10px] tracking-[0.22em] text-[#FF00FF] font-bold uppercase block mt-1">Ethnic Elegance</span>
                     </div>
                 </div>
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex space-x-8">
-                    <button onclick="navigateTo('home')" class="nav-link text-slate-700 hover:text-brand-royal font-medium transition py-2 border-b-2 border-transparent hover:border-brand-royal text-sm uppercase tracking-wider" id="nav-home">Home</button>
-                    <button onclick="navigateToCategory('all')" class="nav-link text-slate-700 hover:text-brand-royal font-medium transition py-2 border-b-2 border-transparent hover:border-brand-royal text-sm uppercase tracking-wider" id="nav-shop">Shop All</button>
+                    <button onclick="navigateTo('home')" class="nav-link text-[#080008] hover:text-[#FF00FF] font-semibold transition py-2 border-b-2 border-transparent hover:border-[#FF00FF] text-sm uppercase tracking-wider" id="nav-home">Home</button>
+                    <button onclick="navigateToCategory('all')" class="nav-link text-[#080008] hover:text-[#FF00FF] font-semibold transition py-2 border-b-2 border-transparent hover:border-[#FF00FF] text-sm uppercase tracking-wider" id="nav-shop">Shop All</button>
                     
                     <!-- Category Dropdown -->
                     <div class="relative group py-2">
-                        <button class="text-slate-700 group-hover:text-brand-royal font-medium transition text-sm uppercase tracking-wider flex items-center">
+                        <button class="text-[#080008] group-hover:text-[#FF00FF] font-semibold transition text-sm uppercase tracking-wider flex items-center">
                             Categories <i class="fa-solid fa-chevron-down text-xs ml-1 transition group-hover:rotate-180"></i>
                         </button>
-                        <div class="absolute top-full left-0 w-56 bg-white rounded-xl shadow-xl border border-amber-100 py-2 hidden group-hover:block transition-all duration-200">
-                            <a href="#category" onclick="navigateToCategory('lucknowi')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-brand-royal">Lucknowi Chikankari</a>
-                            <a href="#category" onclick="navigateToCategory('party')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-brand-royal">Party Wear</a>
-                            <a href="#category" onclick="navigateToCategory('cotton')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-brand-royal">Cotton / Suti Collection</a>
-                            <a href="#category" onclick="navigateToCategory('regular')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-brand-royal">Regular Daily Wear</a>
+                        <div class="absolute top-full left-0 w-56 bg-white rounded-xl shadow-xl border border-fuchsia-100 py-2 hidden group-hover:block transition-all duration-200">
+                            <a href="#category" onclick="navigateToCategory('lucknowi')" class="block px-4 py-2.5 text-sm text-[#080008] hover:bg-fuchsia-50 hover:text-[#FF00FF] font-medium">Lucknowi Chikankari</a>
+                            <a href="#category" onclick="navigateToCategory('party')" class="block px-4 py-2.5 text-sm text-[#080008] hover:bg-fuchsia-50 hover:text-[#FF00FF] font-medium">Party Wear</a>
+                            <a href="#category" onclick="navigateToCategory('cotton')" class="block px-4 py-2.5 text-sm text-[#080008] hover:bg-fuchsia-50 hover:text-[#FF00FF] font-medium">Cotton / Suti Collection</a>
+                            <a href="#category" onclick="navigateToCategory('regular')" class="block px-4 py-2.5 text-sm text-[#080008] hover:bg-fuchsia-50 hover:text-[#FF00FF] font-medium">Regular Daily Wear</a>
                         </div>
                     </div>
 
-                    <button onclick="navigateTo('about')" class="nav-link text-slate-700 hover:text-brand-royal font-medium transition py-2 border-b-2 border-transparent hover:border-brand-royal text-sm uppercase tracking-wider" id="nav-about">Craftsmanship</button>
-                    <button onclick="navigateTo('contact')" class="nav-link text-slate-700 hover:text-brand-royal font-medium transition py-2 border-b-2 border-transparent hover:border-brand-royal text-sm uppercase tracking-wider" id="nav-contact">Contact Us</button>
+                    <button onclick="navigateTo('about')" class="nav-link text-[#080008] hover:text-[#FF00FF] font-semibold transition py-2 border-b-2 border-transparent hover:border-[#FF00FF] text-sm uppercase tracking-wider" id="nav-about">Craftsmanship</button>
+                    <button onclick="navigateTo('contact')" class="nav-link text-[#080008] hover:text-[#FF00FF] font-semibold transition py-2 border-b-2 border-transparent hover:border-[#FF00FF] text-sm uppercase tracking-wider" id="nav-contact">Contact Us</button>
                 </nav>
 
                 <!-- Action Icons -->
                 <div class="flex items-center space-x-5">
                     <!-- Favourites Button -->
-                    <button onclick="navigateTo('favourites')" class="relative text-slate-700 hover:text-brand-royal transition p-1" title="Wishlist">
+                    <button onclick="navigateTo('favourites')" class="relative text-[#080008] hover:text-[#FF00FF] transition p-1" title="Wishlist">
                         <i class="fa-regular fa-heart text-xl"></i>
-                        <span id="favCount" class="absolute -top-1 -right-2 bg-brand-royal text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        <span id="favCount" class="absolute -top-1 -right-2 bg-[#FF00FF] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                     </button>
 
                     <!-- Cart Icon & Counter -->
-                    <button onclick="toggleCartDrawer()" class="relative text-slate-700 hover:text-brand-royal transition p-1" title="Shopping Cart">
+                    <button onclick="toggleCartDrawer()" class="relative text-[#080008] hover:text-[#FF00FF] transition p-1" title="Shopping Cart">
                         <i class="fa-solid fa-bag-shopping text-xl"></i>
-                        <span id="cartCount" class="absolute -top-1 -right-2 bg-brand-gold text-brand-900 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        <span id="cartCount" class="absolute -top-1 -right-2 bg-[#080008] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                     </button>
 
                     <!-- Direct WhatsApp Button -->
-                    <a id="headerWhatsappBtn" href="https://wa.me/918886565623?text=Hello%20Aura%20Ethnic,%20I%20have%20an%20inquiry%20regarding%20your%20collection!" target="_blank" class="hidden lg:flex items-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-full transition shadow-sm">
+                    <a id="headerWhatsappBtn" href="https://wa.me/918886565623?text=Hello%20Haya%20Colors,%20I%20have%20an%20inquiry%20regarding%20your%20collection!" target="_blank" class="hidden lg:flex items-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-full transition shadow-sm">
                         <i class="fa-brands fa-whatsapp text-base mr-1.5"></i> Order On WhatsApp
                     </a>
 
                     <!-- Mobile Menu Button -->
-                    <button onclick="toggleMobileMenu()" class="md:hidden text-slate-700 text-xl focus:outline-none p-1">
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-[#080008] text-xl focus:outline-none p-1">
                         <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
                     </button>
                 </div>
@@ -139,24 +160,24 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-amber-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
-            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-700 font-medium hover:text-brand-royal">Home</button>
-            <button onclick="navigateToCategory('all'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-700 font-medium hover:text-brand-royal">Shop All Products</button>
-            <div class="pl-4 space-y-2 border-l-2 border-amber-200">
-                <button onclick="navigateToCategory('lucknowi'); toggleMobileMenu()" class="block text-sm text-slate-600">Lucknowi Chikankari</button>
-                <button onclick="navigateToCategory('party'); toggleMobileMenu()" class="block text-sm text-slate-600">Party Wear</button>
-                <button onclick="navigateToCategory('cotton'); toggleMobileMenu()" class="block text-sm text-slate-600">Cotton / Suti</button>
-                <button onclick="navigateToCategory('regular'); toggleMobileMenu()" class="block text-sm text-slate-600">Regular Wear</button>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-fuchsia-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-[#080008] font-semibold hover:text-[#FF00FF]">Home</button>
+            <button onclick="navigateToCategory('all'); toggleMobileMenu()" class="block w-full text-left py-2 text-[#080008] font-semibold hover:text-[#FF00FF]">Shop All Products</button>
+            <div class="pl-4 space-y-2 border-l-2 border-[#FF00FF]">
+                <button onclick="navigateToCategory('lucknowi'); toggleMobileMenu()" class="block text-sm text-[#080008] hover:text-[#FF00FF]">Lucknowi Chikankari</button>
+                <button onclick="navigateToCategory('party'); toggleMobileMenu()" class="block text-sm text-[#080008] hover:text-[#FF00FF]">Party Wear</button>
+                <button onclick="navigateToCategory('cotton'); toggleMobileMenu()" class="block text-sm text-[#080008] hover:text-[#FF00FF]">Cotton / Suti</button>
+                <button onclick="navigateToCategory('regular'); toggleMobileMenu()" class="block text-sm text-[#080008] hover:text-[#FF00FF]">Regular Wear</button>
             </div>
-            <button onclick="navigateTo('favourites'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-700 font-medium hover:text-brand-royal">My Wishlist</button>
-            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-700 font-medium hover:text-brand-royal">Contact Us</button>
+            <button onclick="navigateTo('favourites'); toggleMobileMenu()" class="block w-full text-left py-2 text-[#080008] font-semibold hover:text-[#FF00FF]">My Wishlist</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left py-2 text-[#080008] font-semibold hover:text-[#FF00FF]">Contact Us</button>
         </div>
     </header>
 
     <!-- ADMIN EDIT BAR BANNER (Hidden by default) -->
-    <div id="adminNoticeBar" class="hidden bg-amber-500 text-slate-900 py-2 px-4 text-xs font-semibold text-center border-b border-amber-600 flex justify-between items-center">
+    <div id="adminNoticeBar" class="hidden bg-[#FF00FF] text-white py-2 px-4 text-xs font-semibold text-center border-b border-fuchsia-700 flex justify-between items-center">
         <span><i class="fa-solid fa-triangle-exclamation mr-1"></i> Admin Editing Mode Active: You can now click "Edit Details" on any product to update photos, prices, descriptions & sizes!</span>
-        <button onclick="toggleAdminMode()" class="underline font-bold text-slate-900">Exit Admin</button>
+        <button onclick="toggleAdminMode()" class="underline font-bold text-white">Exit Admin</button>
     </div>
 
     <!-- ========================================== -->
@@ -168,24 +189,24 @@
         <section id="page-home" class="page-view space-y-16 pb-16">
             
             <!-- Hero Banner -->
-            <div class="relative bg-gradient-to-r from-brand-royal via-amber-950 to-brand-royal text-white overflow-hidden py-16 lg:py-24">
-                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="relative bg-gradient-to-br from-[#080008] via-[#3a003a] to-[#FF00FF] text-white overflow-hidden py-16 lg:py-24">
+                <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#FF00FF_1.5px,transparent_1.5px)] [background-size:18px_18px]"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div class="space-y-6 text-center md:text-left">
-                        <span class="inline-block bg-brand-gold/20 text-brand-goldlight border border-brand-gold/40 text-xs tracking-widest uppercase font-semibold px-3 py-1 rounded-full">
+                        <span class="inline-block bg-[#FF00FF]/30 text-fuchsia-100 border border-[#FF00FF] text-xs tracking-widest uppercase font-semibold px-3.5 py-1 rounded-full">
                             Handmade Heritage 2026 Collection
                         </span>
                         <h1 class="font-serif-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                            Timeless Grace of <span class="text-brand-gold font-italics">Royal Ethnic</span> Craft.
+                            Vibrant Grace of <span class="text-[#FF00FF] bg-white px-2 rounded-lg inline-block">Haya Colors</span> Craft.
                         </h1>
-                        <p class="text-amber-100/90 text-base sm:text-lg max-w-xl font-light leading-relaxed">
+                        <p class="text-fuchsia-50 text-base sm:text-lg max-w-xl font-light leading-relaxed">
                             Explore authentic Lucknowi Chikankari, breathtaking Party Wear Anarkalis, and breathable Cotton/Suti daily wear curated for the modern connoisseur.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                            <button onclick="navigateToCategory('lucknowi')" class="bg-brand-gold hover:bg-yellow-500 text-brand-900 font-bold px-8 py-3.5 rounded-xl transition shadow-lg hover:shadow-brand-gold/30">
+                            <button onclick="navigateToCategory('lucknowi')" class="bg-[#FF00FF] hover:bg-fuchsia-500 text-white font-bold px-8 py-3.5 rounded-xl transition shadow-lg shadow-[#FF00FF]/40">
                                 Explore Chikankari <i class="fa-solid fa-arrow-right ml-2"></i>
                             </button>
-                            <button onclick="navigateToCategory('all')" class="border border-amber-200/40 hover:bg-white/10 text-white font-medium px-8 py-3.5 rounded-xl transition">
+                            <button onclick="navigateToCategory('all')" class="bg-white/10 border border-white/40 hover:bg-white hover:text-[#080008] text-white font-semibold px-8 py-3.5 rounded-xl transition">
                                 View Full Collection
                             </button>
                         </div>
@@ -193,15 +214,15 @@
 
                     <!-- Hero Visual Collage -->
                     <div class="relative flex justify-center">
-                        <div class="relative w-72 h-96 sm:w-80 sm:h-[440px] rounded-2xl overflow-hidden border-4 border-brand-gold/40 shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
+                        <div class="relative w-72 h-96 sm:w-80 sm:h-[440px] rounded-2xl overflow-hidden border-4 border-[#FF00FF] shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
                             <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Lucknowi Chikankari Kurti" class="w-full h-full object-cover">
                         </div>
-                        <div class="absolute -bottom-6 -left-4 sm:left-4 bg-white text-slate-800 p-4 rounded-xl shadow-2xl border border-amber-100 max-w-[200px] text-xs font-medium">
-                            <div class="flex items-center space-x-1 text-amber-500 mb-1">
+                        <div class="absolute -bottom-6 -left-4 sm:left-4 bg-white text-[#080008] p-4 rounded-xl shadow-2xl border border-fuchsia-200 max-w-[210px] text-xs font-medium">
+                            <div class="flex items-center space-x-1 text-[#FF00FF] mb-1">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <p class="font-bold text-sm text-brand-royal">100% Hand-Embroidered</p>
-                            <p class="text-slate-500 mt-0.5">Authentic artisans from Lucknow, UP.</p>
+                            <p class="font-bold text-sm text-[#080008]">100% Hand-Embroidered</p>
+                            <p class="text-[#080008]/80 mt-0.5">Authentic artisans from Lucknow, UP.</p>
                         </div>
                     </div>
                 </div>
@@ -209,33 +230,33 @@
 
             <!-- Value Proposition Badges -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-amber-100/80">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-fuchsia-100">
                     <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 rounded-full bg-amber-100 text-brand-royal flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-gem"></i></div>
+                        <div class="w-12 h-12 rounded-full bg-fuchsia-100 text-[#FF00FF] flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-gem"></i></div>
                         <div>
-                            <h3 class="font-bold text-sm text-slate-900">Pure Fabrics</h3>
-                            <p class="text-xs text-slate-500">100% Pure Georgette & Cotton</p>
+                            <h3 class="font-bold text-sm text-[#080008]">Pure Fabrics</h3>
+                            <p class="text-xs text-[#080008]/75">100% Pure Georgette & Cotton</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 rounded-full bg-amber-100 text-brand-royal flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-scissors"></i></div>
+                        <div class="w-12 h-12 rounded-full bg-fuchsia-100 text-[#FF00FF] flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-scissors"></i></div>
                         <div>
-                            <h3 class="font-bold text-sm text-slate-900">Custom Sizing</h3>
-                            <p class="text-xs text-slate-500">XS to 5XL tailored fits</p>
+                            <h3 class="font-bold text-sm text-[#080008]">Custom Sizing</h3>
+                            <p class="text-xs text-[#080008]/75">XS to 5XL tailored fits</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 rounded-full bg-amber-100 text-brand-royal flex items-center justify-center text-xl shrink-0"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
+                        <div class="w-12 h-12 rounded-full bg-fuchsia-100 text-[#FF00FF] flex items-center justify-center text-xl shrink-0"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
                         <div>
-                            <h3 class="font-bold text-sm text-slate-900">Instant Order</h3>
-                            <p class="text-xs text-slate-500">Easy WhatsApp Checkout</p>
+                            <h3 class="font-bold text-sm text-[#080008]">Instant Order</h3>
+                            <p class="text-xs text-[#080008]/75">Easy WhatsApp Checkout</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 rounded-full bg-amber-100 text-brand-royal flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-rotate-left"></i></div>
+                        <div class="w-12 h-12 rounded-full bg-fuchsia-100 text-[#FF00FF] flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-rotate-left"></i></div>
                         <div>
-                            <h3 class="font-bold text-sm text-slate-900">Easy Returns</h3>
-                            <p class="text-xs text-slate-500">7-Day Hassle-free Exchange</p>
+                            <h3 class="font-bold text-sm text-[#080008]">Easy Returns</h3>
+                            <p class="text-xs text-[#080008]/75">7-Day Hassle-free Exchange</p>
                         </div>
                     </div>
                 </div>
@@ -244,48 +265,48 @@
             <!-- Featured Categories Grid -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center space-y-2 mb-12">
-                    <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-slate-900">Curated Collections</h2>
-                    <p class="text-slate-600 text-sm max-w-xl mx-auto">Explore handpicked styles tailored for festive celebrations, everyday comfort, and royal events.</p>
+                    <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-[#080008]">Curated Collections</h2>
+                    <p class="text-[#080008]/80 text-sm max-w-xl mx-auto">Explore handpicked styles tailored for festive celebrations, everyday comfort, and vibrant events.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Category Card 1 -->
-                    <div onclick="navigateToCategory('lucknowi')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer">
+                    <div onclick="navigateToCategory('lucknowi')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
                         <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Lucknowi Chikankari" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Lucknowi Chikankari</h3>
-                            <p class="text-xs text-amber-200/90 mt-1">Hand-embroidered Shadow Work</p>
-                            <span class="inline-flex items-center text-xs font-semibold mt-3 text-brand-gold group-hover:underline">Shop Chikankari <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <p class="text-xs text-fuchsia-200 mt-1">Hand-embroidered Shadow Work</p>
+                            <span class="inline-flex items-center text-xs font-bold mt-3 text-[#FF00FF] bg-white/95 px-3 py-1 rounded-full w-fit group-hover:bg-[#FF00FF] group-hover:text-white transition">Shop Chikankari <i class="fa-solid fa-arrow-right ml-1"></i></span>
                         </div>
                     </div>
 
                     <!-- Category Card 2 -->
-                    <div onclick="navigateToCategory('party')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer">
+                    <div onclick="navigateToCategory('party')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
                         <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Party Wear Ethnic" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Party Wear</h3>
-                            <p class="text-xs text-amber-200/90 mt-1">Heavy Zari & Designer Anarkalis</p>
-                            <span class="inline-flex items-center text-xs font-semibold mt-3 text-brand-gold group-hover:underline">Shop Party Wear <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <p class="text-xs text-fuchsia-200 mt-1">Heavy Zari & Designer Anarkalis</p>
+                            <span class="inline-flex items-center text-xs font-bold mt-3 text-[#FF00FF] bg-white/95 px-3 py-1 rounded-full w-fit group-hover:bg-[#FF00FF] group-hover:text-white transition">Shop Party Wear <i class="fa-solid fa-arrow-right ml-1"></i></span>
                         </div>
                     </div>
 
                     <!-- Category Card 3 -->
-                    <div onclick="navigateToCategory('cotton')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer">
+                    <div onclick="navigateToCategory('cotton')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
                         <img src="https://images.unsplash.com/photo-1596783074918-c84cb06a9d74?auto=format&fit=crop&w=600&q=80" alt="Cotton Suti Wear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Cotton / Suti</h3>
-                            <p class="text-xs text-amber-200/90 mt-1">Breezy Daily Print Kurtis</p>
-                            <span class="inline-flex items-center text-xs font-semibold mt-3 text-brand-gold group-hover:underline">Shop Cotton Suti <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <p class="text-xs text-fuchsia-200 mt-1">Breezy Daily Print Kurtis</p>
+                            <span class="inline-flex items-center text-xs font-bold mt-3 text-[#FF00FF] bg-white/95 px-3 py-1 rounded-full w-fit group-hover:bg-[#FF00FF] group-hover:text-white transition">Shop Cotton Suti <i class="fa-solid fa-arrow-right ml-1"></i></span>
                         </div>
                     </div>
 
                     <!-- Category Card 4 -->
-                    <div onclick="navigateToCategory('regular')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer">
+                    <div onclick="navigateToCategory('regular')" class="group relative rounded-2xl overflow-hidden h-80 shadow-md cursor-pointer border border-fuchsia-100">
                         <img src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=600&q=80" alt="Regular Daily Wear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080008]/90 via-[#080008]/30 to-transparent flex flex-col justify-end p-6 text-white">
                             <h3 class="font-serif-heading text-xl font-bold">Regular Wear</h3>
-                            <p class="text-xs text-amber-200/90 mt-1">Comfortable Office & Home Outfits</p>
-                            <span class="inline-flex items-center text-xs font-semibold mt-3 text-brand-gold group-hover:underline">Shop Regular Wear <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <p class="text-xs text-fuchsia-200 mt-1">Comfortable Office & Home Outfits</p>
+                            <span class="inline-flex items-center text-xs font-bold mt-3 text-[#FF00FF] bg-white/95 px-3 py-1 rounded-full w-fit group-hover:bg-[#FF00FF] group-hover:text-white transition">Shop Regular Wear <i class="fa-solid fa-arrow-right ml-1"></i></span>
                         </div>
                     </div>
                 </div>
@@ -295,10 +316,10 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
                     <div>
-                        <h2 class="font-serif-heading text-3xl font-bold text-slate-900">Trending Bestsellers</h2>
-                        <p class="text-slate-600 text-sm mt-1">Most loved styles across all categories</p>
+                        <h2 class="font-serif-heading text-3xl font-bold text-[#080008]">Trending Bestsellers</h2>
+                        <p class="text-[#080008]/75 text-sm mt-1">Most loved styles across all categories at Haya Colors</p>
                     </div>
-                    <button onclick="navigateToCategory('all')" class="mt-4 md:mt-0 text-brand-royal font-semibold text-sm hover:underline flex items-center">
+                    <button onclick="navigateToCategory('all')" class="mt-4 md:mt-0 text-[#FF00FF] font-bold text-sm hover:underline flex items-center">
                         View All Products <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
                     </button>
                 </div>
@@ -311,14 +332,14 @@
 
             <!-- WhatsApp Direct Banner -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-gradient-to-r from-emerald-800 to-teal-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between shadow-xl">
+                <div class="bg-gradient-to-r from-[#080008] via-[#2b002b] to-[#FF00FF] rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between shadow-xl">
                     <div class="space-y-3 text-center md:text-left max-w-xl">
-                        <span class="bg-emerald-700/60 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Custom Tailoring Available</span>
+                        <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Custom Tailoring Available</span>
                         <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold">Need Personal Assistance or Custom Fitting?</h2>
-                        <p class="text-emerald-100 text-sm font-light">Chat directly with our styling experts on WhatsApp. Send us product screenshots or custom measurement specs for instant quotes!</p>
+                        <p class="text-fuchsia-100 text-sm font-light">Chat directly with Haya Colors styling experts on WhatsApp. Send us product screenshots or custom measurement specs for instant quotes!</p>
                     </div>
-                    <a href="https://wa.me/919876543210?text=Hello!%20I%20would%20like%20to%20get%20custom%20assistance%20for%20Ethnic%20Wear." target="_blank" class="mt-6 md:mt-0 bg-white text-emerald-900 hover:bg-emerald-50 font-bold px-8 py-4 rounded-xl transition shadow-lg flex items-center shrink-0">
-                        <i class="fa-brands fa-whatsapp text-2xl text-emerald-600 mr-3"></i> Chat on WhatsApp Now
+                    <a href="https://wa.me/918886565623?text=Hello%20Haya%20Colors!%20I%20would%20like%20to%20get%20custom%20assistance%20for%20Ethnic%20Wear." target="_blank" class="mt-6 md:mt-0 bg-emerald-500 text-white hover:bg-emerald-600 font-bold px-8 py-4 rounded-xl transition shadow-lg flex items-center shrink-0">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-3"></i> Chat on WhatsApp Now
                     </a>
                 </div>
             </div>
@@ -326,19 +347,19 @@
 
         <!-- SECTION: PRODUCT CATALOG / CATEGORIES PAGE -->
         <section id="page-catalog" class="page-view hidden space-y-8 py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="border-b border-amber-200 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="border-b border-fuchsia-200 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 id="catalogTitle" class="font-serif-heading text-3xl sm:text-4xl font-bold text-slate-900">Ethnic Collections</h1>
-                    <p id="catalogSubtitle" class="text-slate-600 text-sm mt-1">Browse through our authentic handwoven & stitched ethnic catalog.</p>
+                    <h1 id="catalogTitle" class="font-serif-heading text-3xl sm:text-4xl font-bold text-[#080008]">Ethnic Collections</h1>
+                    <p id="catalogSubtitle" class="text-[#080008]/75 text-sm mt-1">Browse through our authentic handwoven & stitched ethnic catalog.</p>
                 </div>
                 
                 <!-- Category Filter Buttons -->
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="filterCategory('all')" id="cat-btn-all" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-brand-royal text-white border-brand-royal">All Styles</button>
-                    <button onclick="filterCategory('lucknowi')" id="cat-btn-lucknowi" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-slate-700 border-amber-200 hover:border-brand-royal">Lucknowi Chikankari</button>
-                    <button onclick="filterCategory('party')" id="cat-btn-party" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-slate-700 border-amber-200 hover:border-brand-royal">Party Wear</button>
-                    <button onclick="filterCategory('cotton')" id="cat-btn-cotton" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-slate-700 border-amber-200 hover:border-brand-royal">Cotton / Suti</button>
-                    <button onclick="filterCategory('regular')" id="cat-btn-regular" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-slate-700 border-amber-200 hover:border-brand-royal">Regular Wear</button>
+                    <button onclick="filterCategory('all')" id="cat-btn-all" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-[#FF00FF] text-white border-[#FF00FF]">All Styles</button>
+                    <button onclick="filterCategory('lucknowi')" id="cat-btn-lucknowi" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-[#080008] border-fuchsia-200 hover:border-[#FF00FF]">Lucknowi Chikankari</button>
+                    <button onclick="filterCategory('party')" id="cat-btn-party" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-[#080008] border-fuchsia-200 hover:border-[#FF00FF]">Party Wear</button>
+                    <button onclick="filterCategory('cotton')" id="cat-btn-cotton" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-[#080008] border-fuchsia-200 hover:border-[#FF00FF]">Cotton / Suti</button>
+                    <button onclick="filterCategory('regular')" id="cat-btn-regular" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-[#080008] border-fuchsia-200 hover:border-[#FF00FF]">Regular Wear</button>
                 </div>
             </div>
 
@@ -350,9 +371,9 @@
 
         <!-- SECTION: FAVOURITES / WISHLIST PAGE -->
         <section id="page-favourites" class="page-view hidden py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="border-b border-amber-200 pb-4 mb-8">
-                <h1 class="font-serif-heading text-3xl font-bold text-slate-900">Your Favourites</h1>
-                <p class="text-slate-600 text-sm">Items you have saved for later</p>
+            <div class="border-b border-fuchsia-200 pb-4 mb-8">
+                <h1 class="font-serif-heading text-3xl font-bold text-[#080008]">Your Favourites</h1>
+                <p class="text-[#080008]/75 text-sm">Items you have saved for later</p>
             </div>
             <div id="favouritesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Dynamically populated -->
@@ -362,18 +383,18 @@
         <!-- SECTION: CRAFTSMANSHIP / ABOUT PAGE -->
         <section id="page-about" class="page-view hidden py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="text-center space-y-4">
-                <h1 class="font-serif-heading text-4xl font-bold text-brand-royal">The Art of Handcrafted Heritage</h1>
-                <p class="text-slate-600 text-base max-w-2xl mx-auto">At Aura Ethnic, we bridge traditional Indian artisan clusters with contemporary fashion aesthetics, preserving centuries-old Lucknowi Shadow embroidery and pure weave craftsmanship.</p>
+                <h1 class="font-serif-heading text-4xl font-bold text-[#FF00FF]">The Art of Handcrafted Heritage</h1>
+                <p class="text-[#080008] text-base max-w-2xl mx-auto">At Haya Colors, we bridge traditional Indian artisan clusters with contemporary fashion aesthetics, preserving centuries-old Lucknowi Shadow embroidery and pure weave craftsmanship.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Lucknowi Artisan Handwork" class="rounded-2xl shadow-lg border border-amber-200">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Lucknowi Artisan Handwork" class="rounded-2xl shadow-lg border-2 border-[#FF00FF]">
                 <div class="space-y-4">
-                    <h2 class="font-serif-heading text-2xl font-bold text-slate-900">Authentic Lucknowi Chikankari</h2>
-                    <p class="text-slate-600 text-sm leading-relaxed">
+                    <h2 class="font-serif-heading text-2xl font-bold text-[#080008]">Authentic Lucknowi Chikankari</h2>
+                    <p class="text-[#080008]/85 text-sm leading-relaxed">
                         Each Chikankari garment undergoes a meticulous 32-stitch process executed by master craftswomen in Lucknow. From <em>Bakhiya</em> (shadow stitch) to <em>Phanda</em> (millet-shaped knots), every piece is a unique masterpiece of patience and beauty.
                     </p>
-                    <h2 class="font-serif-heading text-2xl font-bold text-slate-900">Pure Cotton & Suti Collection</h2>
-                    <p class="text-slate-600 text-sm leading-relaxed">
+                    <h2 class="font-serif-heading text-2xl font-bold text-[#080008]">Pure Cotton & Suti Collection</h2>
+                    <p class="text-[#080008]/85 text-sm leading-relaxed">
                         We source 100% long-staple breathable cotton, block-printed with non-toxic organic dyes to guarantee comfort, longevity, and timeless style for everyday wear.
                     </p>
                 </div>
@@ -384,24 +405,24 @@
         <section id="page-contact" class="page-view hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <!-- Form Column -->
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-amber-100 space-y-6">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-fuchsia-100 space-y-6">
                     <div>
-                        <h1 class="font-serif-heading text-3xl font-bold text-slate-900">Contact & Order Inquiry</h1>
-                        <p class="text-slate-600 text-sm mt-1">Fill out the form below. Clicking <strong>Submit to WhatsApp</strong> will open WhatsApp with your message pre-filled!</p>
+                        <h1 class="font-serif-heading text-3xl font-bold text-[#080008]">Contact & Order Inquiry</h1>
+                        <p class="text-[#080008]/75 text-sm mt-1">Fill out the form below. Clicking <strong>Submit to WhatsApp</strong> will open WhatsApp with your message pre-filled!</p>
                     </div>
 
                     <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Name *</label>
-                            <input type="text" id="contactName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm">
+                            <label class="block text-xs font-bold uppercase text-[#080008] mb-1">Your Name *</label>
+                            <input type="text" id="contactName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-fuchsia-200 focus:outline-none focus:border-[#FF00FF] text-sm text-[#080008]">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone / WhatsApp Number *</label>
-                            <input type="tel" id="contactPhone" required placeholder="+91 9876543210" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm">
+                            <label class="block text-xs font-bold uppercase text-[#080008] mb-1">Phone / WhatsApp Number *</label>
+                            <input type="tel" id="contactPhone" required placeholder="+91 8886565623" class="w-full px-4 py-3 rounded-xl border border-fuchsia-200 focus:outline-none focus:border-[#FF00FF] text-sm text-[#080008]">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Interested Category / Product</label>
-                            <select id="contactCategory" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm">
+                            <label class="block text-xs font-bold uppercase text-[#080008] mb-1">Interested Category / Product</label>
+                            <select id="contactCategory" class="w-full px-4 py-3 rounded-xl border border-fuchsia-200 focus:outline-none focus:border-[#FF00FF] text-sm text-[#080008]">
                                 <option value="Lucknowi Chikankari">Lucknowi Chikankari</option>
                                 <option value="Party Wear">Party Wear</option>
                                 <option value="Cotton / Suti Collection">Cotton / Suti Collection</option>
@@ -410,8 +431,8 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Message or Customization Details</label>
-                            <textarea id="contactMessage" rows="4" placeholder="Tell us your preferred size, color choices or specific requirements..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm"></textarea>
+                            <label class="block text-xs font-bold uppercase text-[#080008] mb-1">Message or Customization Details</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Tell us your preferred size, color choices or specific requirements..." class="w-full px-4 py-3 rounded-xl border border-fuchsia-200 focus:outline-none focus:border-[#FF00FF] text-sm text-[#080008]"></textarea>
                         </div>
                         <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl transition shadow-lg flex items-center justify-center space-x-2 text-base">
                             <i class="fa-brands fa-whatsapp text-xl"></i>
@@ -422,29 +443,29 @@
 
                 <!-- Info Column -->
                 <div class="space-y-8 flex flex-col justify-between">
-                    <div class="bg-amber-900 text-white p-8 rounded-3xl shadow-lg space-y-6">
-                        <h2 class="font-serif-heading text-2xl font-bold text-brand-gold">Flagship Boutique & Studio</h2>
-                        <p class="text-amber-100/90 text-sm leading-relaxed">Visit our store for live draping trials and custom fitting consultations with our fashion advisers.</p>
+                    <div class="bg-[#080008] text-white p-8 rounded-3xl shadow-lg space-y-6 border border-[#FF00FF]/40">
+                        <h2 class="font-serif-heading text-2xl font-bold text-[#FF00FF]">Haya Colors Boutique & Studio</h2>
+                        <p class="text-fuchsia-100 text-sm leading-relaxed">Visit our store for live draping trials and custom fitting consultations with our fashion advisers.</p>
                         
                         <div class="space-y-4 text-sm">
                             <div class="flex items-start space-x-3">
-                                <i class="fa-solid fa-location-dot text-brand-gold mt-1"></i>
+                                <i class="fa-solid fa-location-dot text-[#FF00FF] mt-1"></i>
                                 <span>104, Hazratganj Main Market, Lucknow, Uttar Pradesh - 226001</span>
                             </div>
                             <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-phone text-brand-gold"></i>
-                                <span>+91 98765 43210 / +91 522 234567</span>
+                                <i class="fa-solid fa-phone text-[#FF00FF]"></i>
+                                <span>+91 8886565623</span>
                             </div>
                             <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-envelope text-brand-gold"></i>
-                                <span>orders@auraethnic.com</span>
+                                <i class="fa-solid fa-envelope text-[#FF00FF]"></i>
+                                <span>orders@hayacolors.com</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-white p-6 rounded-3xl border border-amber-100 shadow-sm text-center">
-                        <h3 class="font-bold text-slate-900">Store Hours</h3>
-                        <p class="text-xs text-slate-500 mt-1">Monday – Saturday: 10:00 AM – 9:00 PM IST</p>
+                    <div class="bg-white p-6 rounded-3xl border border-fuchsia-100 shadow-sm text-center">
+                        <h3 class="font-bold text-[#080008]">Store Hours</h3>
+                        <p class="text-xs text-[#080008]/75 mt-1">Monday – Saturday: 10:00 AM – 9:00 PM IST</p>
                         <p class="text-xs text-emerald-600 font-semibold mt-2"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Live WhatsApp Support Available Today</p>
                     </div>
                 </div>
@@ -454,15 +475,74 @@
     </main>
 
     <!-- ========================================== -->
+    <!-- FLOATING WHATSAPP CHATBOT WIDGET           -->
+    <!-- ========================================== -->
+    <div class="fixed bottom-6 left-6 z-50 flex flex-col items-start">
+        <!-- Chatbox Popup -->
+        <div id="waChatPopup" class="hidden mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-fuchsia-200 overflow-hidden transition-all duration-300">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#080008] to-[#FF00FF] p-4 text-white flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-white text-[#FF00FF] flex items-center justify-center font-serif-heading font-bold text-lg">
+                            H
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-tight">Haya Colors Assistant</h4>
+                        <p class="text-[11px] text-fuchsia-100">Typically replies in minutes</p>
+                    </div>
+                </div>
+                <button onclick="toggleWaChatbot()" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Body -->
+            <div class="p-4 bg-fuchsia-50/40 space-y-3">
+                <div class="bg-white p-3 rounded-xl rounded-tl-none shadow-sm border border-fuchsia-100 text-xs text-[#080008] leading-relaxed">
+                    Namaste! Welcome to <strong>Haya Colors</strong> ✨ How can we help you today?
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="setQuickWaMsg('Hi Haya Colors! I want to check Lucknowi Chikankari collection.')" class="text-[11px] bg-white hover:bg-[#FF00FF] hover:text-white text-[#080008] border border-fuchsia-200 px-2.5 py-1 rounded-full transition font-medium">
+                        Chikankari Catalog
+                    </button>
+                    <button onclick="setQuickWaMsg('Hi Haya Colors! I need help with custom sizing & measurements.')" class="text-[11px] bg-white hover:bg-[#FF00FF] hover:text-white text-[#080008] border border-fuchsia-200 px-2.5 py-1 rounded-full transition font-medium">
+                        Size & Fit Help
+                    </button>
+                    <button onclick="setQuickWaMsg('Hi Haya Colors! I want to track my recent order.')" class="text-[11px] bg-white hover:bg-[#FF00FF] hover:text-white text-[#080008] border border-fuchsia-200 px-2.5 py-1 rounded-full transition font-medium">
+                        Track Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <form onsubmit="sendFloatingWaMessage(event)" class="p-3 bg-white border-t border-fuchsia-100 flex items-center space-x-2">
+                <input type="text" id="waChatbotInput" placeholder="Type a message..." required class="flex-grow text-xs text-[#080008] bg-fuchsia-50/50 border border-fuchsia-200 rounded-full px-3.5 py-2 focus:outline-none focus:border-[#FF00FF]">
+                <button type="submit" class="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 transition shadow">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button onclick="toggleWaChatbot()" class="wa-pulse bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-4 py-3 shadow-2xl flex items-center space-x-2.5 transition transform hover:scale-105 border-2 border-white">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="text-xs font-bold tracking-wide hidden sm:inline">Chat with Us</span>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
     <!-- SLIDE-OVER SHOPPING CART DRAWER            -->
     <!-- ========================================== -->
-    <div id="cartDrawerBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-slate-900/60 z-50 hidden transition-opacity"></div>
+    <div id="cartDrawerBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-[#080008]/60 z-50 hidden transition-opacity"></div>
     <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-4 border-b border-amber-100 flex items-center justify-between bg-amber-50/50">
-            <h2 class="font-serif-heading text-lg font-bold text-brand-royal flex items-center">
-                <i class="fa-solid fa-bag-shopping mr-2"></i> Your Shopping Bag (<span id="cartDrawerCount">0</span>)
+        <div class="p-4 border-b border-fuchsia-100 flex items-center justify-between bg-fuchsia-50/60">
+            <h2 class="font-serif-heading text-lg font-bold text-[#080008] flex items-center">
+                <i class="fa-solid fa-bag-shopping text-[#FF00FF] mr-2"></i> Your Shopping Bag (<span id="cartDrawerCount">0</span>)
             </h2>
-            <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-slate-700 p-2">
+            <button onclick="toggleCartDrawer()" class="text-[#080008]/60 hover:text-[#080008] p-2">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
@@ -473,10 +553,10 @@
         </div>
 
         <!-- Cart Footer -->
-        <div class="p-4 border-t border-amber-100 bg-amber-50/30 space-y-3">
+        <div class="p-4 border-t border-fuchsia-100 bg-fuchsia-50/40 space-y-3">
             <div class="flex justify-between text-sm">
-                <span class="text-slate-600">Subtotal:</span>
-                <span id="cartSubtotal" class="font-bold text-slate-900">₹0</span>
+                <span class="text-[#080008]/75">Subtotal:</span>
+                <span id="cartSubtotal" class="font-bold text-[#080008]">₹0</span>
             </div>
             <div class="flex justify-between text-xs text-emerald-700">
                 <span>Shipping:</span>
@@ -492,29 +572,29 @@
     <!-- ========================================== -->
     <!-- PRODUCT EDIT MODAL (ADMIN MODE)           -->
     <!-- ========================================== -->
-    <div id="editProductModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="font-bold text-slate-900 text-lg">Edit Product Information</h3>
-                <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+    <div id="editProductModal" class="fixed inset-0 bg-[#080008]/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl overflow-y-auto max-h-[90vh] border border-fuchsia-200">
+            <div class="flex justify-between items-center border-b border-fuchsia-100 pb-3">
+                <h3 class="font-bold text-[#080008] text-lg">Edit Product Information</h3>
+                <button onclick="closeEditModal()" class="text-[#080008]/60 hover:text-[#080008]"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <input type="hidden" id="editProductId">
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Product Title</label>
-                <input type="text" id="editTitle" class="w-full border rounded-lg p-2 text-sm">
+                <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Product Title</label>
+                <input type="text" id="editTitle" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]">
             </div>
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Image URL</label>
-                <input type="text" id="editImage" class="w-full border rounded-lg p-2 text-sm">
+                <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Image URL</label>
+                <input type="text" id="editImage" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]">
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Price (₹)</label>
-                    <input type="number" id="editPrice" class="w-full border rounded-lg p-2 text-sm">
+                    <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Price (₹)</label>
+                    <input type="number" id="editPrice" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Category</label>
-                    <select id="editCategory" class="w-full border rounded-lg p-2 text-sm">
+                    <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Category</label>
+                    <select id="editCategory" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]">
                         <option value="lucknowi">Lucknowi Chikankari</option>
                         <option value="party">Party Wear</option>
                         <option value="cotton">Cotton / Suti</option>
@@ -523,82 +603,89 @@
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Sizes Available (comma separated)</label>
-                <input type="text" id="editSizes" class="w-full border rounded-lg p-2 text-sm" placeholder="S, M, L, XL, XXL">
+                <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Sizes Available (comma separated)</label>
+                <input type="text" id="editSizes" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]" placeholder="S, M, L, XL, XXL">
             </div>
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Description</label>
-                <textarea id="editDesc" rows="3" class="w-full border rounded-lg p-2 text-sm"></textarea>
+                <label class="block text-xs font-bold text-[#080008] uppercase mb-1">Description</label>
+                <textarea id="editDesc" rows="3" class="w-full border border-fuchsia-200 rounded-lg p-2 text-sm text-[#080008]"></textarea>
             </div>
             <div class="flex justify-end space-x-3 pt-3">
-                <button onclick="closeEditModal()" class="px-4 py-2 border rounded-lg text-xs font-bold text-slate-600">Cancel</button>
-                <button onclick="saveProductEdits()" class="px-4 py-2 bg-brand-royal text-white rounded-lg text-xs font-bold">Save Changes</button>
+                <button onclick="closeEditModal()" class="px-4 py-2 border border-fuchsia-200 rounded-lg text-xs font-bold text-[#080008]">Cancel</button>
+                <button onclick="saveProductEdits()" class="px-4 py-2 bg-[#FF00FF] text-white rounded-lg text-xs font-bold">Save Changes</button>
             </div>
         </div>
     </div>
 
     <!-- ========================================== -->
+    <!-- CUSTOM MESSAGE TOAST (NO ALERT)            -->
+    <!-- ========================================== -->
+    <div id="customToast" class="fixed top-24 right-5 z-50 hidden bg-[#080008] text-white border-l-4 border-[#FF00FF] px-5 py-3 rounded-xl shadow-2xl text-xs font-semibold transition-all">
+        <span id="customToastMsg">Notification</span>
+    </div>
+
+    <!-- ========================================== -->
     <!-- FOOTER                                     -->
     <!-- ========================================== -->
-    <footer class="bg-slate-950 text-slate-300 border-t border-amber-900/40 mt-auto">
+    <footer class="bg-[#080008] text-fuchsia-100 border-t border-[#FF00FF]/40 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <!-- Brand Info -->
                 <div class="space-y-4">
                     <div class="flex items-center">
-                        <div class="w-8 h-8 rounded-full bg-brand-royal flex items-center justify-center text-brand-gold font-serif-heading font-bold text-lg mr-2 border border-brand-gold">
-                            A
+                        <div class="w-8 h-8 rounded-full bg-[#FF00FF] flex items-center justify-center text-white font-serif-heading font-bold text-lg mr-2 border border-white">
+                            H
                         </div>
-                        <span class="font-serif-heading text-xl font-bold text-white tracking-wider">AURA ETHNIC</span>
+                        <span class="font-serif-heading text-xl font-bold text-white tracking-wider">HAYA COLORS</span>
                     </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
+                    <p class="text-xs text-fuchsia-100/75 leading-relaxed">
                         Bringing authentic Indian handloom, handmade Chikankari, and contemporary ethnic styles to fashion lovers around the globe.
                     </p>
-                    <div class="flex space-x-4 text-slate-400 text-lg">
-                        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-pinterest"></i></a>
-                        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-whatsapp"></i></a>
+                    <div class="flex space-x-4 text-fuchsia-200 text-lg">
+                        <a href="#" class="hover:text-[#FF00FF]"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-[#FF00FF]"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-[#FF00FF]"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="https://wa.me/918886565623" target="_blank" class="hover:text-[#FF00FF]"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
                 </div>
 
                 <!-- Category Quick Links -->
                 <div>
-                    <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-b border-amber-900/40 pb-2">Collections</h4>
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-b border-[#FF00FF]/40 pb-2">Collections</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="#catalog" onclick="navigateToCategory('lucknowi')" class="hover:text-brand-gold">Lucknowi Chikankari</a></li>
-                        <li><a href="#catalog" onclick="navigateToCategory('party')" class="hover:text-brand-gold">Party Wear Suits & Anarkalis</a></li>
-                        <li><a href="#catalog" onclick="navigateToCategory('cotton')" class="hover:text-brand-gold">Cotton Suti Daily Kurtis</a></li>
-                        <li><a href="#catalog" onclick="navigateToCategory('regular')" class="hover:text-brand-gold">Regular Everyday Wear</a></li>
+                        <li><a href="#catalog" onclick="navigateToCategory('lucknowi')" class="hover:text-[#FF00FF]">Lucknowi Chikankari</a></li>
+                        <li><a href="#catalog" onclick="navigateToCategory('party')" class="hover:text-[#FF00FF]">Party Wear Suits & Anarkalis</a></li>
+                        <li><a href="#catalog" onclick="navigateToCategory('cotton')" class="hover:text-[#FF00FF]">Cotton Suti Daily Kurtis</a></li>
+                        <li><a href="#catalog" onclick="navigateToCategory('regular')" class="hover:text-[#FF00FF]">Regular Everyday Wear</a></li>
                     </ul>
                 </div>
 
                 <!-- Customer Care -->
                 <div>
-                    <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-b border-amber-900/40 pb-2">Customer Service</h4>
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-b border-[#FF00FF]/40 pb-2">Customer Service</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-brand-gold">Order Tracking</a></li>
-                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-brand-gold">Custom Fit Guide</a></li>
-                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-brand-gold">Shipping & Exchange Policy</a></li>
-                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-brand-gold">Artisan Story</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-[#FF00FF]">Order Tracking</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-[#FF00FF]">Custom Fit Guide</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-[#FF00FF]">Shipping & Exchange Policy</a></li>
+                        <li><a href="#" onclick="navigateTo('about')" class="hover:text-[#FF00FF]">Artisan Story</a></li>
                     </ul>
                 </div>
 
                 <!-- Direct WhatsApp Order Box -->
-                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+                <div class="bg-neutral-900 p-5 rounded-2xl border border-[#FF00FF]/30 space-y-3">
                     <h4 class="text-white text-sm font-bold">Quick WhatsApp Contact</h4>
-                    <p class="text-xs text-slate-400">Have questions on sizing or fabric? Tap below to speak with an artisan right now.</p>
-                    <a href="https://wa.me/919876543210?text=Hi%20Aura%20Ethnic%20Team," target="_blank" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                    <p class="text-xs text-fuchsia-100/75">Have questions on sizing or fabric? Tap below to speak with Haya Colors right now.</p>
+                    <a href="https://wa.me/918886565623?text=Hi%20Haya%20Colors%20Team," target="_blank" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
                         <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Support
                     </a>
                 </div>
             </div>
 
-            <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
-                <p>&copy; 2026 Aura Ethnic Wear. All Rights Reserved. Designed for Artisanal Excellence.</p>
+            <div class="border-t border-neutral-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-fuchsia-100/60">
+                <p>&copy; 2026 Haya Colors Ethnic Wear. All Rights Reserved. Designed for Artisanal Excellence.</p>
                 <div class="flex space-x-4 mt-4 sm:mt-0">
-                    <a href="#" class="hover:underline">Privacy Policy</a>
-                    <a href="#" class="hover:underline">Terms of Service</a>
+                    <a href="#" class="hover:underline hover:text-[#FF00FF]">Privacy Policy</a>
+                    <a href="#" class="hover:underline hover:text-[#FF00FF]">Terms of Service</a>
                 </div>
             </div>
         </div>
@@ -624,6 +711,105 @@
     <!-- APPLICATION JAVASCRIPT STATE ENGINE       -->
     <!-- ========================================== -->
     <script>
+        // ==========================================
+        // PWA MANIFEST & SERVICE WORKER SETUP
+        // ==========================================
+        (function initPWA() {
+            try {
+                // Generate SVG App Icon Data URI
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FF00FF"/><circle cx="256" cy="256" r="190" fill="#080008"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FF00FF" font-family="Georgia, serif" font-weight="bold" font-size="240">H</text></svg>`;
+                const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+
+                const manifestData = {
+                    name: "Haya Colors - Ethnic Elegance",
+                    short_name: "Haya Colors",
+                    description: "Handcrafted Lucknowi Chikankari, Party Wear & Cotton Suti Collections.",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#ffffff",
+                    theme_color: "#FF00FF",
+                    icons: [
+                        { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+                        { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+                const manifestURL = URL.createObjectURL(manifestBlob);
+                document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+
+                // Register Offline Service Worker via Blob
+                if ('serviceWorker' in navigator) {
+                    const swCode = `
+                        const CACHE_NAME = 'haya-colors-pwa-v1';
+                        self.addEventListener('install', (e) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (e) => {
+                            e.waitUntil(clients.claim());
+                        });
+                        self.addEventListener('fetch', (e) => {
+                            e.respondWith(
+                                fetch(e.request).catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA setup notice:', err);
+            }
+        })();
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('pwaInstallBtn');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                document.getElementById('pwaInstallBtn').classList.add('hidden');
+            }
+            deferredPrompt = null;
+        }
+
+        // Custom Toast Helper (Replaces alert)
+        function showToast(msg) {
+            const toast = document.getElementById('customToast');
+            document.getElementById('customToastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        // Floating WhatsApp Chatbot Logic
+        function toggleWaChatbot() {
+            const popup = document.getElementById('waChatPopup');
+            popup.classList.toggle('hidden');
+        }
+
+        function setQuickWaMsg(text) {
+            document.getElementById('waChatbotInput').value = text;
+            document.getElementById('waChatbotInput').focus();
+        }
+
+        function sendFloatingWaMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('waChatbotInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            window.open(`https://wa.me/918886565623?text=${encodeURIComponent(msg)}`, '_blank');
+            input.value = '';
+            toggleWaChatbot();
+        }
+
         // Initial Sample Products State
         let defaultProducts = [
             {
@@ -637,12 +823,12 @@
             },
             {
                 id: 'p2',
-                title: 'Embellished Maroon Silk Anarkali Party Gown',
+                title: 'Embellished Magenta Silk Anarkali Party Gown',
                 category: 'party',
                 price: 5999,
                 image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
                 sizes: ['M', 'L', 'XL'],
-                description: 'Heavy Zardozi hand work on royal silk crepe with flared silhouette and duppata for weddings.'
+                description: 'Heavy Zardozi hand work on royal silk crepe with flared silhouette and dupatta for weddings.'
             },
             {
                 id: 'p3',
@@ -701,9 +887,9 @@
         ];
 
         // State variables
-        let products = JSON.parse(localStorage.getItem('aura_products')) || defaultProducts;
-        let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
-        let favourites = JSON.parse(localStorage.getItem('aura_favs')) || [];
+        let products = JSON.parse(localStorage.getItem('haya_products')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('haya_cart')) || [];
+        let favourites = JSON.parse(localStorage.getItem('haya_favs')) || [];
         let adminMode = false;
         let selectedSizesState = {}; // Stores chosen size per product ID
 
@@ -759,13 +945,13 @@
 
             // Update Active Buttons
             document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-brand-royal', 'text-white', 'border-brand-royal');
-                btn.classList.add('bg-white', 'text-slate-700', 'border-amber-200');
+                btn.classList.remove('bg-[#FF00FF]', 'text-white', 'border-[#FF00FF]');
+                btn.classList.add('bg-white', 'text-[#080008]', 'border-fuchsia-200');
             });
             const activeBtn = document.getElementById(`cat-btn-${cat}`);
             if(activeBtn) {
-                activeBtn.classList.remove('bg-white', 'text-slate-700', 'border-amber-200');
-                activeBtn.classList.add('bg-brand-royal', 'text-white', 'border-brand-royal');
+                activeBtn.classList.remove('bg-white', 'text-[#080008]', 'border-fuchsia-200');
+                activeBtn.classList.add('bg-[#FF00FF]', 'text-white', 'border-[#FF00FF]');
             }
 
             // Update Title Headers
@@ -781,7 +967,7 @@
             };
 
             const subtitles = {
-                all: 'Browse through our full authentic handwoven and stitched catalog.',
+                all: 'Browse through our full authentic handwoven and stitched catalog at Haya Colors.',
                 lucknowi: 'Traditional 32-stitch hand embroidery from Lucknow master artisans.',
                 party: 'Heavy silk, zari embroidery, and designer flared dresses.',
                 cotton: 'Pure 100% Suti cotton crafted for hot Indian climate and maximum comfort.',
@@ -799,7 +985,7 @@
             const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
 
             if(filtered.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">No items found in this category.</div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-[#080008]/70">No items found in this category.</div>`;
                 return;
             }
 
@@ -812,23 +998,23 @@
             const selectedSize = selectedSizesState[p.id] || p.sizes[0];
 
             return `
-            <div class="bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-sm hover:shadow-lg transition duration-300 flex flex-col group relative">
+            <div class="bg-white rounded-2xl overflow-hidden border border-fuchsia-100 shadow-sm hover:shadow-lg transition duration-300 flex flex-col group relative">
                 <!-- Fav Icon -->
-                <button onclick="toggleFav('${p.id}')" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-slate-600 hover:text-red-500 transition shadow-sm">
-                    <i class="${isFav ? 'fa-solid fa-heart text-red-500' : 'fa-regular fa-heart'}"></i>
+                <button onclick="toggleFav('${p.id}')" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#080008] hover:text-[#FF00FF] transition shadow-sm">
+                    <i class="${isFav ? 'fa-solid fa-heart text-[#FF00FF]' : 'fa-regular fa-heart'}"></i>
                 </button>
 
                 <!-- Admin Quick Edit Button -->
                 ${adminMode ? `
-                    <button onclick="openEditModal('${p.id}')" class="absolute top-3 left-3 z-10 bg-brand-gold text-brand-900 text-xs px-2 py-1 rounded font-bold shadow">
+                    <button onclick="openEditModal('${p.id}')" class="absolute top-3 left-3 z-10 bg-[#080008] text-white text-xs px-2.5 py-1 rounded font-bold shadow">
                         <i class="fa-solid fa-pen"></i> Edit Details
                     </button>
                 ` : ''}
 
                 <!-- Product Image -->
-                <div class="h-72 overflow-hidden bg-slate-100 relative">
-                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/fff3e2/78350f?text=Aura+Ethnic'">
-                    <span class="absolute bottom-3 left-3 bg-slate-900/70 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase backdrop-blur-sm">
+                <div class="h-72 overflow-hidden bg-fuchsia-50 relative">
+                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/ffe6ff/080008?text=Haya+Colors'">
+                    <span class="absolute bottom-3 left-3 bg-[#080008]/80 text-white text-[10px] font-bold px-2.5 py-0.5 rounded uppercase backdrop-blur-sm">
                         ${p.category}
                     </span>
                 </div>
@@ -836,18 +1022,18 @@
                 <!-- Product Info -->
                 <div class="p-5 flex flex-col flex-grow justify-between space-y-3">
                     <div>
-                        <h3 class="font-serif-heading font-bold text-base text-slate-900 line-clamp-1 group-hover:text-brand-royal transition" title="${p.title}">
+                        <h3 class="font-serif-heading font-bold text-base text-[#080008] line-clamp-1 group-hover:text-[#FF00FF] transition" title="${p.title}">
                             ${p.title}
                         </h3>
-                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">${p.description}</p>
+                        <p class="text-xs text-[#080008]/75 mt-1 line-clamp-2">${p.description}</p>
                     </div>
 
                     <!-- Size Selector -->
                     <div>
-                        <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Select Size:</span>
+                        <span class="text-[10px] uppercase font-bold text-[#080008]/60 block mb-1">Select Size:</span>
                         <div class="flex flex-wrap gap-1">
                             ${p.sizes.map(size => `
-                                <button onclick="selectSize('${p.id}', '${size}')" class="text-xs w-7 h-7 rounded-md font-semibold border transition ${selectedSize === size ? 'bg-brand-royal text-white border-brand-royal' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-royal'}">
+                                <button onclick="selectSize('${p.id}', '${size}')" class="text-xs w-7 h-7 rounded-md font-semibold border transition ${selectedSize === size ? 'bg-[#FF00FF] text-white border-[#FF00FF]' : 'bg-fuchsia-50/40 text-[#080008] border-fuchsia-200 hover:border-[#FF00FF]'}">
                                     ${size}
                                 </button>
                             `).join('')}
@@ -855,12 +1041,12 @@
                     </div>
 
                     <!-- Price & Add Action -->
-                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                    <div class="pt-2 border-t border-fuchsia-100 flex items-center justify-between">
                         <div>
-                            <span class="text-xs text-slate-400 font-medium">Price:</span>
-                            <p class="text-lg font-bold text-brand-royal">₹${p.price.toLocaleString('en-IN')}</p>
+                            <span class="text-xs text-[#080008]/60 font-medium">Price:</span>
+                            <p class="text-lg font-bold text-[#FF00FF]">₹${p.price.toLocaleString('en-IN')}</p>
                         </div>
-                        <button onclick="addToCart('${p.id}')" class="bg-brand-gold hover:bg-yellow-500 text-brand-900 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-1 shadow-sm">
+                        <button onclick="addToCart('${p.id}')" class="bg-[#080008] hover:bg-[#FF00FF] text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-1 shadow-sm">
                             <i class="fa-solid fa-plus text-xs"></i>
                             <span>Add To Cart</span>
                         </button>
@@ -913,7 +1099,7 @@
         }
 
         function saveCart() {
-            localStorage.setItem('aura_cart', JSON.stringify(cart));
+            localStorage.setItem('haya_cart', JSON.stringify(cart));
             updateCartUI();
         }
 
@@ -924,7 +1110,7 @@
 
             const listContainer = document.getElementById('cartItemsList');
             if(cart.length === 0) {
-                listContainer.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Your shopping bag is empty.</div>`;
+                listContainer.innerHTML = `<div class="text-center py-12 text-[#080008]/60 text-sm">Your shopping bag is empty.</div>`;
                 document.getElementById('cartSubtotal').innerText = `₹0`;
                 return;
             }
@@ -933,17 +1119,17 @@
             listContainer.innerHTML = cart.map((item, index) => {
                 subtotal += item.price * item.qty;
                 return `
-                <div class="flex items-center space-x-3 bg-amber-50/40 p-3 rounded-xl border border-amber-100">
+                <div class="flex items-center space-x-3 bg-fuchsia-50/40 p-3 rounded-xl border border-fuchsia-100">
                     <img src="${item.image}" class="w-16 h-16 object-cover rounded-lg">
                     <div class="flex-grow">
-                        <h4 class="text-xs font-bold text-slate-800 line-clamp-1">${item.title}</h4>
-                        <p class="text-[11px] text-slate-500">Size: <span class="font-bold text-brand-royal">${item.selectedSize}</span></p>
-                        <p class="text-xs font-bold text-brand-royal mt-1">₹${item.price.toLocaleString('en-IN')}</p>
+                        <h4 class="text-xs font-bold text-[#080008] line-clamp-1">${item.title}</h4>
+                        <p class="text-[11px] text-[#080008]/75">Size: <span class="font-bold text-[#FF00FF]">${item.selectedSize}</span></p>
+                        <p class="text-xs font-bold text-[#FF00FF] mt-1">₹${item.price.toLocaleString('en-IN')}</p>
                     </div>
-                    <div class="flex items-center border rounded-lg bg-white">
-                        <button onclick="updateCartQty(${index}, -1)" class="px-2 py-0.5 text-xs text-slate-600 font-bold">-</button>
-                        <span class="px-2 text-xs font-bold">${item.qty}</span>
-                        <button onclick="updateCartQty(${index}, 1)" class="px-2 py-0.5 text-xs text-slate-600 font-bold">+</button>
+                    <div class="flex items-center border border-fuchsia-200 rounded-lg bg-white">
+                        <button onclick="updateCartQty(${index}, -1)" class="px-2 py-0.5 text-xs text-[#080008] font-bold">-</button>
+                        <span class="px-2 text-xs font-bold text-[#080008]">${item.qty}</span>
+                        <button onclick="updateCartQty(${index}, 1)" class="px-2 py-0.5 text-xs text-[#080008] font-bold">+</button>
                     </div>
                 </div>
                 `;
@@ -967,11 +1153,11 @@
         // WhatsApp Direct Checkout Engine
         function checkoutToWhatsapp() {
             if(cart.length === 0) {
-                alert('Your bag is empty! Add products first.');
+                showToast('Your bag is empty! Add products first.');
                 return;
             }
 
-            let message = `Hello Aura Ethnic! I would like to place an order:\n\n`;
+            let message = `Hello Haya Colors! I would like to place an order:\n\n`;
             let grandTotal = 0;
 
             cart.forEach((item, i) => {
@@ -982,7 +1168,7 @@
 
             message += `*Total Order Value:* ₹${grandTotal}\n\nPlease confirm availability & payment link!`;
 
-            const encodedURL = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+            const encodedURL = `https://wa.me/918886565623?text=${encodeURIComponent(message)}`;
             window.open(encodedURL, '_blank');
         }
 
@@ -994,7 +1180,7 @@
             } else {
                 favourites.push(productId);
             }
-            localStorage.setItem('aura_favs', JSON.stringify(favourites));
+            localStorage.setItem('haya_favs', JSON.stringify(favourites));
             updateFavUI();
             renderFeaturedProducts();
             renderCatalog(currentFilterCategory);
@@ -1009,7 +1195,7 @@
             const favProducts = products.filter(p => favourites.includes(p.id));
 
             if(favProducts.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">You haven't added any items to your wishlist yet.</div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-[#080008]/70">You haven't added any items to your wishlist yet.</div>`;
                 return;
             }
 
@@ -1024,8 +1210,8 @@
             const category = document.getElementById('contactCategory').value;
             const msg = document.getElementById('contactMessage').value;
 
-            const text = `Hello Aura Ethnic Team,\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Category Interest:* ${category}\n*Message:* ${msg}`;
-            window.open(`https://wa.me/919876543210?text=${encodeURIComponent(text)}`, '_blank');
+            const text = `Hello Haya Colors Team,\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Category Interest:* ${category}\n*Message:* ${msg}`;
+            window.open(`https://wa.me/918886565623?text=${encodeURIComponent(text)}`, '_blank');
         }
 
         // Mobile Menu Toggle
@@ -1066,10 +1252,11 @@
             p.sizes = document.getElementById('editSizes').value.split(',').map(s => s.trim());
             p.description = document.getElementById('editDesc').value;
 
-            localStorage.setItem('aura_products', JSON.stringify(products));
+            localStorage.setItem('haya_products', JSON.stringify(products));
             closeEditModal();
             renderFeaturedProducts();
             renderCatalog(currentFilterCategory);
+            showToast('Product details updated!');
         }
     </script>
 </body>
